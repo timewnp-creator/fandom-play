@@ -1,15 +1,3 @@
-มีครับ ในไฟล์โค้ดเดียวด้านบนมีระบบหลังบ้านแอดมินให้กดเพิ่มคำถาม, เพิ่มการ์ด, เพิ่มรูปภาพ และเพิ่มเพลงได้เองจากหน้าเว็บโดยตรงแล้ว แต่เพื่อให้คุณคัดลอกไปใช้งานได้ง่ายโดยไม่ขาดตกหล่น (เนื่องจากข้อความก่อนหน้ามีส่วนที่ถูกตัดช่วงกลาง) ผมรวมเป็น ไฟล์ index.html ฉบับเต็มที่ไม่ขาดตอน และจัดหน้าแอดมินให้กดใช้งานได้ทันทีตามนี้ครับ:
-
-วิธีเข้าใช้งานเมนูแอดมินเพื่อเพิ่มข้อมูลเอง:
-
-1. ล็อกอินหน้าเว็บด้วยอีเมลเจ้าของเว็บ: กรอกอีเมล timewnp@gmail.com หรือ timexnxxx@gmail.com ในช่องด้านบนสุดแล้วกด "เข้าสู่ระบบ"
-2. กดปุ่ม ⚙️ แอดมิน ที่มุมขวาล่างสุดของจอ: ระบบจะเปิดหน้าจัดการหลังบ้านขึ้นมาให้คุณเพิ่มได้ 4 อย่างทันที:
-	• จัดการสิทธิ์แอดมิน (เฉพาะเจ้าของเว็บ): เพิ่มหรือเตะอีเมลแอดมินคนอื่น
-	• เพิ่มการ์ดสะสมใหม่: กรอกชื่อการ์ด + เลือกระดับ N / R / SSR + วางลิงก์รูปภาพ
-	• เพิ่มคำถาม / เกมทายภาพ / เกมทายเพลง: เลือกโหมดเกม + วางลิงก์ภาพหรือไฟล์เสียง .mp3 + พิมพ์โจทย์ ตัวเลือก 4 ข้อ และเลือกข้อที่ถูก
-
-คัดลอกโค้ดทั้งหมดด้านล่างนี้ไปบันทึกเป็นไฟล์ index.html (ฉบับสมบูรณ์ 100%)
-
 html
 <!DOCTYPE html>
 <html lang="th">
@@ -27,16 +15,14 @@ html
   .badge { background: #FDF2F8; color: var(--accent); padding: 5px 12px; border-radius: 20px; border: 1px solid #FBCFE8; }
   .container { max-width: 850px; margin: 1.5rem auto; padding: 0 1rem; }
   .nav { display: flex; gap: 8px; margin-bottom: 1.5rem; overflow-x: auto; padding-bottom: 4px; }
-  .nav button { padding: 9px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-weight: 600; white-space: nowrap; transition: 0.2s; }
+  .nav button { padding: 9px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-weight: 600; white-space: nowrap; }
   .nav button.active { background: var(--text); color: #FFF; border-color: var(--text); }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
-  .btn { background: var(--accent); color: #FFF; border: none; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: 0.2s; }
-  .btn:hover { opacity: 0.9; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .btn { background: var(--accent); color: #FFF; border: none; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
   .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-  .btn-outline:hover { border-color: var(--accent); background: #FDF2F8; }
-  .btn-danger { background: var(--danger); color: #FFF; padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; }
+  .btn-danger { background: var(--danger); color: #FFF; padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; border: none; cursor: pointer; }
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-  .opt-btn { width: 100%; text-align: left; padding: 12px 15px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); cursor: pointer; font-size: 0.95rem; margin-bottom: 8px; transition: 0.2s; }
+  .opt-btn { width: 100%; text-align: left; padding: 12px 15px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); cursor: pointer; font-size: 0.95rem; margin-bottom: 8px; }
   .opt-btn:hover { border-color: var(--accent); background: #FDF2F8; }
   .collect-card { border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; background: #FFF; }
   .collect-card img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; background: #F4F4F5; margin-bottom: 8px; }
@@ -45,10 +31,10 @@ html
   .rarity-SSR { color: #D97706; font-weight: 800; font-size: 0.9rem; }
   input, select { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
   .hidden { display: none !important; }
-  .admin-trigger { position: fixed; bottom: 14px; right: 14px; font-size: 0.8rem; color: var(--muted); background: #FFF; border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-  .chat-box { height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #FAFAFA; margin-bottom: 10px; }
-  .chat-msg { background: #FFF; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.9rem; line-height: 1.4; }
-  .admin-list-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; background: #FAFAFA; font-size: 0.9rem; }
+  .admin-trigger { position: fixed; bottom: 14px; right: 14px; font-size: 0.8rem; color: var(--muted); background: #FFF; border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; cursor: pointer; }
+  .chat-box { height: 220px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #FAFAFA; margin-bottom: 10px; }
+  .chat-msg { background: #FFF; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.9rem; }
+  .admin-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; background: #FFF; font-size: 0.9rem; }
   footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 2rem; padding: 0 1rem; }
 </style>
 </head>
@@ -68,7 +54,7 @@ html
   <div id="login-box" class="card">
     <h3 style="margin-top:0;">🎁 เข้าสู่ระบบด้วยอีเมล (สมัครใหม่รับฟรีทันที 80 เหรียญ!)</h3>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <input type="email" id="email-input" placeholder="กรอกอีเมลของคุณ (เช่น timewnp@gmail.com)" style="margin:0; flex:1; min-width:200px;">
+      <input type="email" id="email-input" placeholder="กรอกอีเมลของคุณ (เช่น fanclub@email.com)" style="margin:0; flex:1; min-width:200px;">
       <button class="btn" onclick="loginUser()">เข้าสู่ระบบ & เริ่มเล่น</button>
     </div>
   </div>
@@ -94,18 +80,9 @@ html
     <h2 style="margin-top:0;">✨ ตู้สุ่มการ์ดศิลปินสะสม</h2>
     <p style="color:var(--muted); font-size:0.9rem;">ระดับความหายาก: <span class="rarity-N">N (ธรรมดา)</span> | <span class="rarity-R">R (หายาก)</span> | <span class="rarity-SSR">SSR (หายากพิเศษ)</span></p>
     <div class="grid-3">
-      <div class="card" style="text-align:center; margin:0;">
-        <h4 style="margin-top:0;">สุ่ม 1 ใบ</h4>
-        <button class="btn" onclick="pullGacha(1, 30)">ใช้ 30 เหรียญ</button>
-      </div>
-      <div class="card" style="text-align:center; margin:0;">
-        <h4 style="margin-top:0;">สุ่ม 3 ใบ</h4>
-        <button class="btn" onclick="pullGacha(3, 80)">ใช้ 80 เหรียญ</button>
-      </div>
-      <div class="card" style="text-align:center; margin:0;">
-        <h4 style="margin-top:0;">สุ่ม 10 ใบ</h4>
-        <button class="btn" onclick="pullGacha(10, 280)">ใช้ 280 เหรียญ</button>
-      </div>
+      <div class="card" style="text-align:center; margin:0;"><h4>สุ่ม 1 ใบ</h4><button class="btn" onclick="pullGacha(1, 30)">ใช้ 30 เหรียญ</button></div>
+      <div class="card" style="text-align:center; margin:0;"><h4>สุ่ม 3 ใบ</h4><button class="btn" onclick="pullGacha(3, 80)">ใช้ 80 เหรียญ</button></div>
+      <div class="card" style="text-align:center; margin:0;"><h4>สุ่ม 10 ใบ</h4><button class="btn" onclick="pullGacha(10, 280)">ใช้ 280 เหรียญ</button></div>
     </div>
     <div id="gacha-result" class="grid-3" style="margin-top:1.5rem;"></div>
   </div>
@@ -144,45 +121,30 @@ html
     
     <h4 style="margin-bottom:6px;">1. เพิ่มการ์ดสะสมใหม่</h4>
     <input type="text" id="adm-card-name" placeholder="ชื่อการ์ด (เช่น การ์ดคู่จิ้นในตำนาน)">
-    <select id="adm-card-rarity">
-      <option value="N">ระดับ N (ธรรมดา)</option>
-      <option value="R">ระดับ R (หายาก)</option>
-      <option value="SSR">ระดับ SSR (หายากพิเศษ)</option>
-    </select>
+    <select id="adm-card-rarity"><option value="N">ระดับ N</option><option value="R">ระดับ R</option><option value="SSR">ระดับ SSR</option></select>
     <input type="text" id="adm-card-img" placeholder="ลิงก์รูปภาพการ์ด (URL เช่น https://...jpg)">
     <button class="btn" onclick="addCard()">+ บันทึกการ์ด</button>
     
     <hr style="margin:1.5rem 0; border:0; border-top:1px solid var(--border);">
 
     <h4 style="margin-bottom:6px;">2. เพิ่มโจทย์เกม (คำถาม / ทายภาพ / ทายเพลง)</h4>
-    <select id="adm-q-type">
-      <option value="text">โหมดทายคำถามทั่วไป</option>
-      <option value="image">โหมดเกมทายภาพ</option>
-      <option value="audio">โหมดเกมทายเพลงซีรีส์วาย</option>
-    </select>
-    <input type="text" id="adm-q-media" placeholder="ลิงก์รูปภาพ (.jpg) หรือ ลิงก์ไฟล์เสียงเพลง (.mp3) *เว้นว่างได้ถ้าเป็นคำถามทั่วไป">
+    <select id="adm-q-type"><option value="text">โหมดทายคำถามทั่วไป</option><option value="image">โหมดเกมทายภาพ</option><option value="audio">โหมดเกมทายเพลงซีรีส์วาย</option></select>
+    <input type="text" id="adm-q-media" placeholder="ลิงก์รูปภาพ (.jpg) หรือ ลิงก์ไฟล์เสียงเพลง (.mp3)">
+    <input type="text" id="adm-q-text" placeholder="คำถาม">
+    <input type="text" id="adm-q-opt1" placeholder="ตัวเลือกที่ 1">
+    <input type="text" id="adm-q-opt2" placeholder="ตัวเลือกที่ 2">
+    <input type="text" id="adm-q-opt3" placeholder="ตัวเลือกที่ 3">
+    <input type="text" id="adm-q-opt4" placeholder="ตัวเลือกที่ 4">
 ใช้โค้ดอย่างระมัดระวัง
-เฉลย: ตัวเลือกที่ 1
-เฉลย: ตัวเลือกที่ 2
-เฉลย: ตัวเลือกที่ 3
-เฉลย: ตัวเลือกที่ 4
-
+เฉลย: ตัวเลือกที่ 1เฉลย: ตัวเลือกที่ 2เฉลย: ตัวเลือกที่ 3เฉลย: ตัวเลือกที่ 4
 + บันทึกโจทย์เข้าคลัง
 
-FANDOM PLAY • เว็บไซต์นี้จัดทำขึ้นโดยแฟนคลับเพื่อความบันเทิงและร่วมสนับสนุนศิลปิน ไม่ได้แสวงหาผลกำไร
-Credit: ภาพประกอบและบทเพลงเป็นลิขสิทธิ์ของค่ายต้นสังกัดและศิลปินเจ้าของผลงาน
+FANDOM PLAY • เว็บไซต์นี้จัดทำขึ้นโดยแฟนคลับเพื่อความบันเทิง ไม่แสวงหาผลกำไร | Credit: ภาพและเพลงเป็นลิขสิทธิ์ของค่ายต้นสังกัดและศิลปิน
 ⚙️ แอดมิน
 const OWNER_EMAILS = ['timewnp@gmail.com', 'timexnxxx@gmail.com'];
-let state = JSON.parse(localStorage.getItem('fandomPlayStateV4')) || {
-currentEmail: '',
-claimedEmails: [],
-allowedAdmins: [],
-coins: 0,
-score: 0,
-myCards: [],
-chats: [
-{ user: 'Admin', text: 'ยินดีต้อนรับสู่ FANDOM PLAY! ล็อกอินรับ 80 เหรียญไปสุ่มการ์ดกันเลย' }
-],
+let state = JSON.parse(localStorage.getItem('fandomPlayV9')) || {
+currentEmail: '', claimedEmails: [], allowedAdmins: [], coins: 0, score: 0, myCards: [],
+chats: [{ user: 'Admin', text: 'ยินดีต้อนรับสู่ FANDOM PLAY! ล็อกอินรับ 80 เหรียญไปสุ่มการ์ดกันเลย' }],
 cards: [
 { name: 'การ์ดพระจันทร์มันไก่', rarity: 'SSR', img: 'placehold.co' },
 { name: 'การ์ดประธานนักเรียน', rarity: 'R', img: 'placehold.co' },
@@ -191,27 +153,18 @@ cards: [
 questions: [
 { type: 'text', media: '', text: 'ชื่อด้อมของ "เจมีไนน์ - โฟร์ท" คืออะไร?', opts: ['คุณหนู', 'ซนซน', 'เพนกวิน', 'ส้มส้ม'], ans: 0 },
 { type: 'text', media: '', text: 'อิโมจิ 🌕 🐔 🍚 หมายถึงซีรีส์เรื่องใด?', opts: ['นิทานพันดาว', 'พระจันทร์มันไก่', 'แค่เพื่อนครับเพื่อน', 'แปลรักฉันด้วยใจเธอ'], ans: 1 },
-{ type: 'text', media: '', text: 'ชื่อด้อมของ "ซี - นุนิว" คืออะไร?', opts: ['เพิ่มพูน', 'ซนซน (ZonZon)', 'โทมะเฟิร์ส', 'ชาวโลก'], ans: 1 },
-{ type: 'image', media: 'placehold.co', text: 'ภาพตัวอย่าง: ซีรีส์เรื่องใดโด่งดังจากฉากบนดาดฟ้าโรงเรียน?', opts: ['แฟนผมเป็นประธานนักเรียน', 'คินน์พอร์ช', 'ปรุงรักให้เธอ', 'บ้านหลอน ON SALE'], ans: 0 },
-{ type: 'audio', media: 'soundhelix.com', text: 'ตัวอย่างเสียงเพลง: กดปุ่มเล่นด้านบนแล้วลองทายชื่อเพลง', opts: ['เพลงประกอบซีรีส์ A', 'เพลงประกอบซีรีส์ B', 'เพลงประกอบซีรีส์ C', 'เพลงประกอบซีรีส์ D'], ans: 0 }
+{ type: 'image', media: 'placehold.co', text: 'ซีรีส์เรื่องใดโด่งดังจากฉากบนดาดฟ้าโรงเรียน?', opts: ['แฟนผมเป็นประธานนักเรียน', 'คินน์พอร์ช', 'ปรุงรักให้เธอ', 'บ้านหลอน ON SALE'], ans: 0 },
+{ type: 'audio', media: 'soundhelix.com', text: 'กดปุ่มเล่นด้านบนแล้วลองทายชื่อเพลง', opts: ['เพลงประกอบซีรีส์ A', 'เพลงประกอบซีรีส์ B', 'เพลงประกอบซีรีส์ C', 'เพลงประกอบซีรีส์ D'], ans: 0 }
 ]
 };
-function saveState() {
-localStorage.setItem('fandomPlayStateV4', JSON.stringify(state));
-updateUI();
-}
+function saveState() { localStorage.setItem('fandomPlayV9', JSON.stringify(state)); updateUI(); }
 function updateUI() {
 document.getElementById('coins').innerText = state.coins;
 document.getElementById('score').innerText = state.score;
-if (state.currentEmail) {
-document.getElementById('user-display').innerText = state.currentEmail;
-document.getElementById('login-box').classList.add('hidden');
-document.getElementById('logout-btn').classList.remove('hidden');
-} else {
-document.getElementById('user-display').innerText = 'ยังไม่ล็อกอิน';
-document.getElementById('login-box').classList.remove('hidden');
-document.getElementById('logout-btn').classList.add('hidden');
-}
+const isLogged = !!state.currentEmail;
+document.getElementById('user-display').innerText = isLogged ? state.currentEmail : 'ยังไม่ล็อกอิน';
+document.getElementById('login-box').classList.toggle('hidden', isLogged);
+document.getElementById('logout-btn').classList.toggle('hidden', !isLogged);
 renderAlbum();
 renderChat();
 }
@@ -223,17 +176,11 @@ if (!state.claimedEmails.includes(email)) {
 state.claimedEmails.push(email);
 state.coins += 80;
 alert('เข้าสู่ระบบครั้งแรกสำเร็จ! รับฟรีทันที 80 เหรียญ');
-} else {
-alert('ยินดีต้อนรับกลับมา: ' + email);
 }
 document.getElementById('email-input').value = '';
 saveState();
 }
-function logoutUser() {
-state.currentEmail = '';
-showTab('game');
-saveState();
-}
+function logoutUser() { state.currentEmail = ''; showTab('game'); saveState(); }
 function showTab(tabName, btn) {
 ['game', 'gacha', 'album', 'trade', 'admin'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
 document.getElementById('tab-' + tabName).classList.remove('hidden');
@@ -242,75 +189,56 @@ document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active
 btn.classList.add('active');
 }
 }
-let currentPool = [];
-let qIdx = 0;
-let isAnswering = false;
+let currentPool = [], qIdx = 0, isAnswering = false;
 function startQuiz(mode) {
 currentPool = state.questions.filter(q => q.type === mode).sort(() => Math.random() - 0.5).slice(0, 10);
-if (currentPool.length === 0) return alert('ยังไม่มีโจทย์ในหมวดนี้ แอดมินสามารถกดเพิ่มได้ที่ปุ่มมุมขวาล่างครับ');
-qIdx = 0;
-isAnswering = false;
+if (!currentPool.length) return alert('ยังไม่มีโจทย์ในหมวดนี้');
+qIdx = 0; isAnswering = false;
 document.getElementById('quiz-area').classList.remove('hidden');
 renderQuestion();
 }
 function renderQuestion() {
-const quizArea = document.getElementById('quiz-area');
+const area = document.getElementById('quiz-area');
 if (qIdx >= currentPool.length) {
-quizArea.innerHTML = <h3 style="margin-top:0;">🎉 เล่นจบครบชุดแล้ว!</h3><p style="color:var(--muted);">คุณสามารถกดเลือกโหมดเกมด้านบนเพื่อเล่นรอบใหม่ได้ทันที</p>;
+area.innerHTML = '🎉 เล่นจบครบชุดแล้ว!เลือกโหมดด้านบนเพื่อเล่นรอบใหม่ได้เลย';
 return;
 }
 const q = currentPool[qIdx];
-const modeLabel = q.type === 'text' ? 'ทายคำถาม' : q.type === 'image' ? 'ทายภาพ' : 'ทายเพลง';
-quizArea.innerHTML = <div style="display:flex; justify-content:space-between; color:var(--muted); font-size:0.85rem; margin-bottom:10px;"> <span>ข้อที่ ${qIdx + 1} / ${currentPool.length}</span> <span>${modeLabel}</span> </div> <div id="q-media" style="text-align:center; margin:12px 0;"></div> <h3 style="margin-top:0;">${q.text}</h3> <div id="q-options"></div> <div id="q-feedback" style="font-weight:bold; margin-top:12px; min-height:24px;"></div>;
+area.innerHTML = <div style="color:var(--muted); font-size:0.85rem; margin-bottom:10px;">ข้อที่ ${qIdx + 1} / ${currentPool.length}</div><div id="q-media" style="text-align:center; margin:12px 0;"></div><h3 style="margin-top:0;">${q.text}</h3><div id="q-options"></div><div id="q-feedback" style="font-weight:bold; margin-top:12px;"></div>;
 const mediaBox = document.getElementById('q-media');
 if (q.type === 'image' && q.media) mediaBox.innerHTML = <img src="${q.media}" style="max-width:100%; max-height:240px; border-radius:10px;">;
 if (q.type === 'audio' && q.media) mediaBox.innerHTML = <audio controls src="${q.media}" style="width:100%;"></audio>;
-const optBox = document.getElementById('q-options');
 q.opts.forEach((opt, i) => {
 const b = document.createElement('button');
-b.className = 'opt-btn';
-b.innerText = opt;
+b.className = 'opt-btn'; b.innerText = opt;
 b.onclick = () => checkAnswer(i === q.ans);
-optBox.appendChild(b);
+document.getElementById('q-options').appendChild(b);
 });
 }
 function checkAnswer(isCorrect) {
 if (isAnswering) return;
 isAnswering = true;
 const fb = document.getElementById('q-feedback');
-if (isCorrect) {
-state.score += 10;
-state.coins += 10;
-fb.innerText = '✅ ถูกต้อง! รับ +10 คะแนน และ +10 เหรียญ';
-fb.style.color = '#10B981';
-} else {
-fb.innerText = '❌ ยังไม่ถูกน้า ไปข้อถัดไปกันเลย';
-fb.style.color = '#EF4444';
-}
+if (isCorrect) { state.score += 10; state.coins += 10; fb.innerText = '✅ ถูกต้อง! +10 คะแนน และ +10 เหรียญ'; fb.style.color = '#10B981'; }
+else { fb.innerText = '❌ ยังไม่ถูกน้า'; fb.style.color = '#EF4444'; }
 saveState();
-setTimeout(() => { qIdx++; isAnswering = false; renderQuestion(); }, 1000);
+setTimeout(() => { qIdx++; isAnswering = false; renderQuestion(); }, 900);
 }
 function pullGacha(count, cost) {
-if (state.coins < cost) return alert('เหรียญไม่พอครับ! ไปเล่นเกมสะสมเหรียญเพิ่มก่อนนะ');
+if (state.coins < cost) return alert('เหรียญไม่พอครับ!');
 state.coins -= cost;
-const resBox = document.getElementById('gacha-result');
-resBox.innerHTML = '';
+const res = document.getElementById('gacha-result');
+res.innerHTML = '';
 for (let i = 0; i < count; i++) {
-const card = state.cards[Math.floor(Math.random() * state.cards.length)];
-state.myCards.push(card);
-resBox.innerHTML += <div class="collect-card"><img src="${card.img}"><div class="rarity-${card.rarity}">[${card.rarity}]</div><div style="font-weight:600; margin-top:4px;">${card.name}</div></div>;
+const c = state.cards[Math.floor(Math.random() * state.cards.length)];
+state.myCards.push(c);
+res.innerHTML += <div class="collect-card"><img src="${c.img}"><div class="rarity-${c.rarity}">[${c.rarity}]</div><div>${c.name}</div></div>;
 }
 saveState();
 }
 function renderAlbum() {
 document.getElementById('album-count').innerText = state.myCards.length;
-if (state.myCards.length === 0) {
-document.getElementById('album-grid').innerHTML = 'ยังไม่มีการ์ดในสมุดสะสม ลองไปกดสุ่มการ์ดดูนะ!';
-return;
-}
-document.getElementById('album-grid').innerHTML = state.myCards.map(c =>
-<div class="collect-card"><img src="${c.img}"><div class="rarity-${c.rarity}">[${c.rarity}]</div><div style="font-weight:600; margin-top:4px;">${c.name}</div></div>
-).join('');
+document.getElementById('album-grid').innerHTML = state.myCards.length ? state.myCards.map(c => <div class="collect-card"><img src="${c.img}"><div class="rarity-${c.rarity}">[${c.rarity}]</div><div>${c.name}</div></div>).join('') : 'ยังไม่มีการ์ดในสมุดสะสม';
 }
 function sendChat() {
 const txt = document.getElementById('chat-input').value.trim();
@@ -321,58 +249,35 @@ saveState();
 }
 function renderChat() {
 const box = document.getElementById('chat-box');
-box.innerHTML = state.chats.map(c =>
-<div class="chat-msg"><strong>${c.user}:</strong> ${c.text}</div>
-).join('');
+box.innerHTML = state.chats.map(c => <div class="chat-msg"><strong>${c.user}:</strong> ${c.text}</div>).join('');
 box.scrollTop = box.scrollHeight;
 }
 function openAdmin() {
-if (!state.currentEmail) {
-return alert('กรุณาล็อกอินด้วยอีเมลก่อนเข้าใช้งานระบบแอดมินครับ');
-}
+if (!state.currentEmail) return alert('กรุณาล็อกอินด้วยอีเมลก่อนเข้าใช้งานระบบแอดมินครับ');
 const isOwner = OWNER_EMAILS.includes(state.currentEmail);
-const isAllowedAdmin = state.allowedAdmins.includes(state.currentEmail);
-if (!isOwner && !isAllowedAdmin) {
-return alert('⛔ ไม่มีสิทธิ์เข้าถึง: เฉพาะอีเมลที่เจ้าของเว็บอนุญาตเท่านั้น');
-}
+const isAdmin = state.allowedAdmins.includes(state.currentEmail);
+if (!isOwner && !isAdmin) return alert('⛔ เฉพาะอีเมลที่เจ้าของเว็บอนุญาตเท่านั้น');
 showTab('admin');
-const ownerPanel = document.getElementById('owner-only-panel');
-const roleBadge = document.getElementById('role-badge');
-if (isOwner) {
-ownerPanel.classList.remove('hidden');
-roleBadge.innerText = 'สถานะ: 👑 เจ้าของเว็บ (สิทธิ์สูงสุด)';
-renderAdminList();
-} else {
-ownerPanel.classList.add('hidden');
-roleBadge.innerText = 'สถานะ: 🛡️ แอดมินที่ได้รับอนุญาต';
-}
+document.getElementById('owner-only-panel').classList.toggle('hidden', !isOwner);
+document.getElementById('role-badge').innerText = isOwner ? 'สถานะ: 👑 เจ้าของเว็บ (สิทธิ์สูงสุด)' : 'สถานะ: 🛡️ แอดมินที่ได้รับอนุญาต';
+if (isOwner) renderAdminList();
 }
 function addAdminEmail() {
 if (!OWNER_EMAILS.includes(state.currentEmail)) return;
-const newEmail = document.getElementById('new-admin-email').value.trim().toLowerCase();
-if (!newEmail.includes('@')) return alert('กรุณากรอกอีเมลให้ถูกต้อง');
-if (OWNER_EMAILS.includes(newEmail)) return alert('อีเมลนี้เป็นเจ้าของเว็บอยู่แล้ว');
-if (state.allowedAdmins.includes(newEmail)) return alert('อีเมลนี้มีสิทธิ์แอดมินอยู่แล้ว');
-state.allowedAdmins.push(newEmail);
+const mail = document.getElementById('new-admin-email').value.trim().toLowerCase();
+if (!mail.includes('@') || OWNER_EMAILS.includes(mail) || state.allowedAdmins.includes(mail)) return alert('อีเมลไม่ถูกต้องหรือมีสิทธิ์อยู่แล้ว');
+state.allowedAdmins.push(mail);
 document.getElementById('new-admin-email').value = '';
-saveState();
-renderAdminList();
-alert('เพิ่มสิทธิ์แอดมินให้ ' + newEmail + ' เรียบร้อยแล้ว');
+saveState(); renderAdminList();
 }
-function kickAdminEmail(emailToKick) {
+function kickAdminEmail(mail) {
 if (!OWNER_EMAILS.includes(state.currentEmail)) return;
-if (!confirm('ยืนยันการเตะ/ถอดสิทธิ์แอดมินของ ' + emailToKick + ' ใช่หรือไม่?')) return;
-state.allowedAdmins = state.allowedAdmins.filter(e => e !== emailToKick);
-saveState();
-renderAdminList();
+state.allowedAdmins = state.allowedAdmins.filter(e => e !== mail);
+saveState(); renderAdminList();
 }
 function renderAdminList() {
-const listBox = document.getElementById('admin-email-list');
-if (state.allowedAdmins.length === 0) {
-listBox.innerHTML = 'ยังไม่มีรายชื่อแอดมินที่เพิ่มไว้';
-return;
-}
-listBox.innerHTML = state.allowedAdmins.map(email => <div class="admin-list-item"> <span>🛡️ ${email}</span> <button class="btn-danger" onclick="kickAdminEmail('${email}')">เตะออก / ลบสิทธิ์</button> </div>).join('');
+const box = document.getElementById('admin-email-list');
+box.innerHTML = state.allowedAdmins.length ? state.allowedAdmins.map(e => <div class="admin-item"><span>🛡️ ${e}</span><button class="btn-danger" onclick="kickAdminEmail('${e}')">เตะออก</button></div>).join('') : 'ยังไม่มีรายชื่อแอดมิน';
 }
 function addCard() {
 const name = document.getElementById('adm-card-name').value.trim();
@@ -380,31 +285,18 @@ const rarity = document.getElementById('adm-card-rarity').value;
 const img = document.getElementById('adm-card-img').value.trim() || 'placehold.co';
 if (!name) return alert('กรุณาใส่ชื่อการ์ด');
 state.cards.push({ name, rarity, img });
-document.getElementById('adm-card-name').value = '';
-document.getElementById('adm-card-img').value = '';
-saveState();
-alert('เพิ่มการ์ดเรียบร้อย!');
+document.getElementById('adm-card-name').value = ''; document.getElementById('adm-card-img').value = '';
+saveState(); alert('เพิ่มการ์ดเรียบร้อย!');
 }
 function addQuestion() {
 const type = document.getElementById('adm-q-type').value;
 const media = document.getElementById('adm-q-media').value.trim();
 const text = document.getElementById('adm-q-text').value.trim();
-const opts = [
-document.getElementById('adm-q-opt1').value.trim(),
-document.getElementById('adm-q-opt2').value.trim(),
-document.getElementById('adm-q-opt3').value.trim(),
-document.getElementById('adm-q-opt4').value.trim()
-];
+const opts = [1,2,3,4].map(n => document.getElementById('adm-q-opt' + n).value.trim());
 const ans = parseInt(document.getElementById('adm-q-ans').value);
-if (!text || opts.some(o => !o)) return alert('กรุณากรอกคำถามและตัวเลือกให้ครบ 4 ข้อ');
+if (!text || opts.some(o => !o)) return alert('กรุณากรอกข้อมูลให้ครบ');
 state.questions.push({ type, media, text, opts, ans });
-document.getElementById('adm-q-media').value = '';
-document.getElementById('adm-q-text').value = '';
-document.getElementById('adm-q-opt1').value = '';
-document.getElementById('adm-q-opt2').value = '';
-document.getElementById('adm-q-opt3').value = '';
-document.getElementById('adm-q-opt4').value = '';
-saveState();
-alert('เพิ่มโจทย์เข้าคลังเรียบร้อย!');
+['media','text','opt1','opt2','opt3','opt4'].forEach(id => document.getElementById('adm-q-' + id).value = '');
+saveState(); alert('เพิ่มโจทย์เข้าคลังเรียบร้อย!');
 }
 updateUI();
